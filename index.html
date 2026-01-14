@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input id="Mmass" type="text"> 
+    <input id="Mheight" type="text"> <br>
+    <input id="Jmass" type="text">
+    <input id="Jheight" type="text">
+    <button id="btn" type="button">Calculate</button> <br>
+    <span id="span"></span>
+
+    <script>
+        btn.onclick = () =>{
+            let Mmass = document.getElementById('Mmass').value;
+            let Mheight = document.getElementById('Mheight').value;
+            let Jmass = document.getElementById('Jmass').value;
+            let Jheight = document.getElementById('Jheight').value;
+            let btn = document.getElementById('btn');
+            let span = document.getElementById('span');
+            let Mbmi = Mmass/(Mheight*Mheight);
+            let Jbmi = Jmass/(Jheight*Jheight);
+            let markHigherBMI = false;
+            
+            if(Mbmi > Jbmi){
+                markHigherBMI = true;
+            }
+            if(markHigherBMI){
+                span.innerHTML = "Mark have BMI greater than Jonh";
+                console.log("Mark (" + Mbmi + ") have BMI greater than Jonh (" + Jbmi + ")");
+                // alert("Mark (" + Mbmi + ") have BMI greater than Jonh (" + Jbmi + ")")
+            }else{
+                span.innerHTML = "Jonh have BMI greater than Mark";
+                console.log("Jonh (" + Jbmi + ") have BMI greater than Mark (" + Mbmi + ")");
+                // alert("Jonh (" + Jbmi + ") have BMI greater than Mark (" + Mbmi + ")")
+            }
+        }
+
+        
+    </script>
+</body>
+</html>
